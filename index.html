@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frontend Project - Table, Accordion, Modals</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <!-- HEADER SECTION -->
+    <header>
+      <div class="container">
+        <h1>Frontend Project Demo</h1>
+        <p>HTML5, SCSS, Vanilla JS, jQuery</p>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- SECTION 1: DATA TABLE -->
+      <!-- HTML table with sortable columns -->
+      <section id="section-table">
+        <div class="section-header">
+          <h2>1. Data Table</h2>
+          <p>Click on headers to sort ascending/descending.</p>
+        </div>
+        <hr class="section-divider" />
+
+        <div class="table-responsive">
+          <table id="dataTable" class="styled-table">
+            <thead>
+              <tr>
+                <!-- data-type attribute helps JS determine sort logic -->
+                <th data-sort="string">ID <span class="sort-icon">↕</span></th>
+                <th data-sort="string">
+                  Name <span class="sort-icon">↕</span>
+                </th>
+                <th data-sort="string">
+                  Role <span class="sort-icon">↕</span>
+                </th>
+                <th data-sort="string">
+                  Department <span class="sort-icon">↕</span>
+                </th>
+                <th data-sort="string">
+                  Status <span class="sort-icon">↕</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>101</td>
+                <td>Abhay Gupta</td>
+                <td>Developer</td>
+                <td>Engineering</td>
+                <td><span class="status active">Active</span></td>
+              </tr>
+              <tr>
+                <td>104</td>
+                <td>Ritika Arora</td>
+                <td>Designer</td>
+                <td>Creative</td>
+                <td><span class="status pending">Pending</span></td>
+              </tr>
+              <tr>
+                <td>102</td>
+                <td>Ayush Kumar</td>
+                <td>Manager</td>
+                <td>Sales</td>
+                <td><span class="status active">Active</span></td>
+              </tr>
+              <tr>
+                <td>105</td>
+                <td>Prince</td>
+                <td>Developer</td>
+                <td>Engineering</td>
+                <td><span class="status inactive">Inactive</span></td>
+              </tr>
+              <tr>
+                <td>103</td>
+                <td>Vikas</td>
+                <td>Analyst</td>
+                <td>Finance</td>
+                <td><span class="status active">Active</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 2: ACCORDION -->
+      <!--  Collapsible sections, accessible, smooth animation -->
+      <section id="section-accordion">
+        <div class="section-header">
+          <h2>2. Accessible Accordion</h2>
+          <p>Click headers to expand/collapse sections.</p>
+        </div>
+        <hr class="section-divider" />
+
+        <div class="accordion">
+          <!--  Acc Item 1 -->
+          <div class="accordion-item">
+            <button
+              class="accordion-header"
+              aria-expanded="false"
+              aria-controls="acc-content-1"
+            >
+              <span class="accordion-title">Section 1: Overview</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div
+              id="acc-content-1"
+              class="accordion-content"
+              aria-hidden="true"
+            >
+              <div class="content-inner">
+                <p>
+                  This is the content for the first section. It is hidden by
+                  default and slides down smoothly when the header is clicked.
+                  Accessibility attributes like aria-expanded are updated
+                  dynamically.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Acc Item 2 -->
+          <div class="accordion-item">
+            <button
+              class="accordion-header"
+              aria-expanded="false"
+              aria-controls="acc-content-2"
+            >
+              <span class="accordion-title">Section 2: Features</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div
+              id="acc-content-2"
+              class="accordion-content"
+              aria-hidden="true"
+            >
+              <div class="content-inner">
+                <p>
+                  Here we list the features. The accordion logic ensures that
+                  clicking an active header closes it, or optionally closes
+                  others depending on the desired behavior (configured in JS).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Acc Item 3 -->
+          <div class="accordion-item">
+            <button
+              class="accordion-header"
+              aria-expanded="false"
+              aria-controls="acc-content-3"
+            >
+              <span class="accordion-title">Section 3: Settings</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div
+              id="acc-content-3"
+              class="accordion-content"
+              aria-hidden="true"
+            >
+              <div class="content-inner">
+                <p>
+                  Settings content goes here. The JavaScript uses jQuery's
+                  slideUp and slideDown for smooth animation without complex CSS
+                  keyframes.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: POPUP ON POPUP -->
+      <!-- Nested modals with form and validation -->
+      <section id="section-modals">
+        <div class="section-header">
+          <h2>3. Nested Modals</h2>
+          <p>
+            Open the primary modal, then open the secondary modal to see the
+            form.
+          </p>
+        </div>
+        <hr class="section-divider" />
+
+        <button id="btnOpenPrimary" class="btn btn-primary">
+          Open Primary Modal
+        </button>
+
+        <!-- PRIMARY MODAL -->
+        <div id="modalPrimary" class="modal-overlay" aria-hidden="true">
+          <div class="modal-container">
+            <div class="modal-header">
+              <h3>Primary Modal</h3>
+              <button class="modal-close" data-target="modalPrimary">
+                &times;
+              </button>
+            </div>
+            <div class="modal-body">
+              <p>
+                This is the first level modal. It overlays the main content.
+              </p>
+              <p>Click the button below to open a nested modal with a form.</p>
+              <div class="action-area">
+                <button id="btnOpenSecondary" class="btn btn-secondary">
+                  Open Nested Form Modal
+                </button>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button
+                class="btn btn-outline modal-close"
+                data-target="modalPrimary"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- (NESTED) MODAL  -->
+        <div
+          id="modalSecondary"
+          class="modal-overlay nested"
+          aria-hidden="true"
+        >
+          <div class="modal-container">
+            <div class="modal-header">
+              <h3>Secondary Modal (Form)</h3>
+              <button class="modal-close" data-target="modalSecondary">
+                &times;
+              </button>
+            </div>
+            <div class="modal-body">
+              <p>Please fill out the details below.</p>
+
+              <!-- Form with validation -->
+              <form id="nestedForm" novalidate>
+                <div class="form-group">
+                  <label for="username"
+                    >Username <span class="required">*</span></label
+                  >
+                  <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    class="form-control"
+                    placeholder="Enter username"
+                  />
+                  <small class="error-msg">Username is required.</small>
+                </div>
+
+                <div class="form-group">
+                  <label for="email"
+                    >Email Address <span class="required">*</span></label
+                  >
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="form-control"
+                    placeholder="name@example.com"
+                  />
+                  <small class="error-msg">Please enter a valid email.</small>
+                </div>
+
+                <div class="form-group">
+                  <label for="comments">Comments</label>
+                  <textarea
+                    id="comments"
+                    name="comments"
+                    class="form-control"
+                    rows="3"
+                  ></textarea>
+                </div>
+
+                <!-- Backend Integration  -->
+                <!--  later  -->
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Submit</button>
+                </div>
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button
+                class="btn btn-outline modal-close"
+                data-target="modalSecondary"
+              >
+                Back
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <p>&copy; 2026 Frontend Project. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- jQuery CDN (Requirement: Use jQuery) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="js/script.js"></script>
+  </body>
+</html>

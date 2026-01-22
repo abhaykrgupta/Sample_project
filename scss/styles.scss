@@ -1,0 +1,375 @@
+@use "sass:color";
+
+// VARIABLES
+$font-stack: 'Roboto', Tahoma, Geneva, Verdana, sans-serif;
+
+// Colors
+$primary-color: #7d50f2;       // Modern Blue (Vibrant & Professional)
+$primary-hover: #6c39ed;       // Darker Blue for hover
+$secondary-color: #64748b;     // Slate Grey
+$background-light: #f1f5f9;    // Very light blue-grey tint
+$text-dark: #0f172a;           // Deep slate (easier on eyes than pure black)
+$text-light: #ffffff;
+$border-color: #e2e8f0;
+$error-color: #ef4444;        // Red for errors
+$success-color: #22c55e;      // Green for success
+
+// Spacing
+$spacer: 1rem;
+$radius: 6px;                  // Slightly softer corners
+
+// Z-Index Layers
+$z-modal-primary: 1000;
+$z-modal-secondary: 1050; // Higher than primary
+
+// GLOBAL STYLES
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: $font-stack;
+    line-height: 1.6;
+    font-weight: 400;          // Changed from 300 to 400 (Regular) for better readability
+    color: $text-dark;
+    background-color: $background-light;
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: $spacer * 2 0;
+}
+
+// Visual Separators
+hr.section-divider {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, $border-color, transparent);
+    margin: ($spacer * 2) 0;
+}
+
+header, footer {
+    background: #fff;
+    padding: $spacer;
+    border-bottom: 1px solid $border-color;
+    text-align: center;
+}
+
+footer {
+    border-top: 1px solid $border-color;
+    border-bottom: none;
+    margin-top: $spacer * 4;
+}
+
+section {
+    margin-bottom: $spacer * 4;
+    padding: $spacer;
+    background: #fff;
+    border-radius: $radius;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.section-header {
+    margin-bottom: $spacer;
+    
+    h2 {
+        color: $primary-color;
+        font-weight: 700; // Bold headers look more professional
+    }
+}
+
+// BUTTONS & FORMS
+.btn {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: $radius;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s;
+    
+    &.btn-primary {
+        background: $primary-color;
+        color: $text-light;
+        
+        &:hover {
+            background: $primary-hover;
+        }
+    }
+    
+    &.btn-secondary {
+        background: $secondary-color;
+        color: $text-light;
+        
+        &:hover {
+            background: color.adjust($secondary-color, $lightness: -10%);
+        }
+    }
+
+    &.btn-outline {
+        background: transparent;
+        border: 1px solid $secondary-color;
+        color: $secondary-color;
+
+        &:hover {
+            background: $secondary-color;
+            color: $text-light;
+        }
+    }
+}
+
+.form-group {
+    margin-bottom: $spacer;
+
+    label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 0.5rem;
+        border: 1px solid $border-color;
+        border-radius: $radius;
+        font-family: inherit;
+
+        &:focus {
+            outline: none;
+            border-color: $primary-color;
+        }
+        
+        // Error state styling
+        &.error {
+            border-color: $error-color;
+        }
+    }
+
+    .error-msg {
+        display: none; // Hidden by default
+        color: $error-color;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+    }
+
+    // Show error message when parent has error class
+    &.has-error .error-msg {
+        display: block;
+    }
+
+    .required {
+        color: $error-color;
+    }
+}
+
+// COMPONENT: DATA TABLE
+.table-responsive {
+    overflow-x: auto;
+}
+
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    font-size: 0.9em;
+    min-width: 400px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+
+    thead tr {
+        background-color: $primary-color;
+        color: $text-light;
+        text-align: left;
+    }
+
+    th, td {
+        padding: 12px 15px;
+    }
+
+    th {
+        cursor: pointer;
+        user-select: none;
+        
+        &:hover {
+            background-color: $primary-hover;
+        }
+
+        .sort-icon {
+            font-size: 0.8em;
+            margin-left: 5px;
+            opacity: 0.7;
+        }
+    }
+
+    tbody tr {
+        border-bottom: 1px solid $border-color;
+
+        &:nth-of-type(even) {
+            background-color: $background-light;
+        }
+
+        &:last-of-type {
+            border-bottom: 2px solid $primary-color;
+        }
+        
+        &:hover {
+            background-color: rgba($primary-color, 0.05);
+        }
+    }
+}
+
+.status {
+    padding: 0.25rem 0.5rem;
+    border-radius: $radius;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #fff;
+
+    &.active { background-color: $success-color; }
+    &.inactive { background-color: $error-color; }
+    &.pending { background-color: orange; }
+}
+
+// COMPONENT: ACCORDION
+.accordion {
+    border: 1px solid $border-color;
+    border-radius: $radius;
+    overflow: hidden;
+
+    .accordion-item {
+        border-bottom: 1px solid $border-color;
+
+        &:last-child {
+            border-bottom: none;
+        }
+    }
+
+    .accordion-header {
+        width: 100%;
+        background: #fff;
+        border: none;
+        padding: $spacer;
+        text-align: left;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 300;
+        transition: background 0.2s;
+
+        &:hover {
+            background-color: $background-light;
+        }
+
+        &[aria-expanded="true"] {
+            background-color: rgba($primary-color, 0.05);
+            color: $primary-color;
+
+            .accordion-icon {
+                transform: rotate(45deg); // Turn + into x
+            }
+        }
+    }
+
+    .accordion-icon {
+        font-size: 1.25rem;
+        transition: transform 0.3s ease;
+    }
+
+    .accordion-content {
+        display: none; // Hidden by default, JS toggles this
+        background-color: #fff;
+        
+        .content-inner {
+            padding: $spacer;
+            border-top: 1px solid color.adjust($border-color, $lightness: 5%);
+        }
+    }
+}
+
+// =========================================
+// COMPONENT: MODALS (POPUP ON POPUP)
+// =========================================
+body.modal-open {
+    overflow: hidden; // Prevent background scroll
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: none; // Hidden by default
+    justify-content: center;
+    align-items: center;
+    
+    // Primary Modal Z-Index
+    z-index: $z-modal-primary;
+    
+    // Nested Modal Overlay Z-Index override
+    &.nested {
+        z-index: $z-modal-secondary;
+        background-color: rgba(0, 0, 0, 0.7); // Darker for depth
+    }
+
+    // Modal Box
+    .modal-container {
+        background: #fff;
+        width: 90%;
+        max-width: 500px;
+        border-radius: $radius;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        display: flex;
+        flex-direction: column;
+        animation: slideDown 0.3s ease-out;
+
+        .modal-header {
+            padding: $spacer;
+            border-bottom: 1px solid $border-color;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            h3 { margin: 0; }
+            
+            .modal-close {
+                background: none;
+                border: none;
+                font-size: 1.5rem;
+                cursor: pointer;
+                color: $secondary-color;
+                
+                &:hover { color: $text-dark; }
+            }
+        }
+
+        .modal-body {
+            padding: $spacer;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .modal-footer {
+            padding: $spacer;
+            border-top: 1px solid $border-color;
+            text-align: right;
+        }
+    }
+}
+
+// Animation for modal
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

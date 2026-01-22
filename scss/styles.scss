@@ -11,8 +11,8 @@ $background-light: #f1f5f9;    // Very light blue-grey tint
 $text-dark: #0f172a;           // Deep slate (easier on eyes than pure black)
 $text-light: #ffffff;
 $border-color: #e2e8f0;
-$error-color: #ef4444;        // Red for errors
-$success-color: #22c55e;      // Green for success
+$error-color: #ce1c1c;   // New Red
+$success-color: #278527; // New Green    // Green for success
 
 // Spacing
 $spacer: 1rem;
@@ -230,7 +230,7 @@ section {
 
     &.active { background-color: $success-color; }
     &.inactive { background-color: $error-color; }
-    &.pending { background-color: orange; }
+    &.pending { background-color: #f59e0b; } // Modern Amber
 }
 
 // COMPONENT: ACCORDION

@@ -108,11 +108,11 @@ section {
   border-color: #7d50f2;
 }
 .form-group .form-control.error {
-  border-color: #ef4444;
+  border-color: #ce1c1c;
 }
 .form-group .error-msg {
   display: none;
-  color: #ef4444;
+  color: #ce1c1c;
   font-size: 0.875rem;
   margin-top: 0.25rem;
 }
@@ -120,7 +120,7 @@ section {
   display: block;
 }
 .form-group .required {
-  color: #ef4444;
+  color: #ce1c1c;
 }
 
 .table-responsive {
@@ -176,13 +176,13 @@ section {
   color: #fff;
 }
 .status.active {
-  background-color: #22c55e;
+  background-color: #278527;
 }
 .status.inactive {
-  background-color: #ef4444;
+  background-color: #ce1c1c;
 }
 .status.pending {
-  background-color: orange;
+  background-color: #f59e0b;
 }
 
 .accordion {
